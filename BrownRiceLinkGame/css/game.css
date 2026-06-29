@@ -1,0 +1,286 @@
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:#f3ead7;
+}
+
+.top{
+  text-align:center;
+  padding:12px;
+  background:#5f7f4f;
+  color:white;
+}
+
+.board-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:70vh;   /* 🔥 垂直置中關鍵 */
+}
+
+.board{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:10px;
+
+  justify-items:center; /* 🔥 每格置中 */
+}
+
+.card{
+  width:110px;
+  height:110px;
+
+  position:relative;
+  transform-style:preserve-3d;
+  transition:0.4s;
+  @media (max-width: 480px){
+  .card{
+    width:95px;
+    height:95px;
+  }
+}
+}
+
+/* 翻牌 */
+.card.flipped{
+  transform:rotateY(180deg);
+}
+
+.front,.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  backface-visibility:hidden;
+  border-radius:10px;
+}
+
+.front{
+  background:#5f7f4f;
+  color:white;
+}
+
+.back{
+  background:white;
+  transform:rotateY(180deg);
+}
+
+.back img{
+  width:75%;
+}
+
+/* 消失動畫（你要的） */
+.card.matched{
+  animation: vanish 0.4s forwards;
+}
+
+@keyframes vanish{
+  from{opacity:1;transform:scale(1);}
+  to{opacity:0;transform:scale(0);}
+}
+
+/* 按鈕 */
+.bottom{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  padding:14px;
+  background:#e7dcc6;
+}
+
+button{
+  padding:12px 16px;
+  border:none;
+  border-radius:10px;
+  background:#5f7f4f;
+  color:white;
+}
+
+/* 彈窗 */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  width:80%;
+  text-align:center;
+}
+.back{
+  transform: rotateY(180deg);
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* 🔥 強制圖片顯示 */
+.back img{
+  width:80%;
+  height:auto;
+  display:block;
+  transform: translateZ(0); /* 修 GPU 不顯示 bug */
+}
+.bottom{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  padding:12px;
+  background:#e7dcc6;
+  z-index:10; /* 🔥 關鍵 */
+}
+
+button{
+  display:inline-block !important;
+  padding:12px 16px;
+  background:#5f7f4f;
+  color:white;
+  border:none;
+  border-radius:10px;
+}
+
+.end-screen{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#f3ead7;
+
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  text-align:center;
+  z-index:999;
+}
+
+.end-screen img{
+  width:70%;
+  max-width:300px;
+  border-radius:12px;
+  margin:20px 0;
+}
+
+.end-screen{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:linear-gradient(#f3ead7,#e7dcc6);
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  overflow:hidden;
+}
+
+/* 卡片 UI */
+.end-card{
+  background:white;
+  padding:20px;
+  border-radius:16px;
+  text-align:center;
+  width:80%;
+  max-width:320px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  z-index:2;
+}
+
+.end-photo{
+  width:100%;
+  border-radius:12px;
+  margin:10px 0;
+}
+
+/* 🌾 稻穗 */
+.grain{
+  position:absolute;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear forwards;
+  opacity:0.8;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.end-screen{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* 🌄 全螢幕背景 */
+.end-bg{
+  position:absolute;
+  inset:0;
+  background:url("images/your_photo.jpg") center/cover no-repeat;
+  opacity:0;
+  animation:fadeInBg 1.5s ease forwards;
+  filter:brightness(0.85);
+}
+
+/* 🎉 內容卡片 */
+.end-card{
+  position:relative;
+  z-index:2;
+  background:rgba(255,255,255,0.85);
+  padding:20px;
+  border-radius:16px;
+  text-align:center;
+  width:80%;
+  max-width:320px;
+
+  opacity:0;
+  animation:fadeInCard 1.5s ease 0.5s forwards;
+}
+
+/* 🌟 背景淡入 */
+@keyframes fadeInBg{
+  from{
+    opacity:0;
+    transform:scale(1.05);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+/* 🌟 卡片淡入 */
+@keyframes fadeInCard{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}

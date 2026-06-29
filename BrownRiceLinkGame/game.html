@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>糙Chill</title>
+
+<link rel="stylesheet" href="css/game.css">
+</head>
+
+<body>
+
+<div class="top">🌾 糙Chill - 米種配對</div>
+
+<div class="board-wrap">
+  <div id="board" class="board"></div>
+</div>
+
+<div class="bottom">
+  <button id="hintBtn">💡 提示</button>
+  <button id="restartBtn">🔄 重來</button>
+</div>
+
+<!-- 彈窗 -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h2 id="riceTitle"></h2>
+    <p id="riceText"></p>
+
+    <button id="continueBtn">繼續</button>
+  </div>
+</div>
+
+<script src="js/board.js"></script>
+<script src="js/game.js"></script>
+
+<div id="endScreen" class="end-screen">
+
+  <div class="end-card">
+    <h1>🎉 完成收成！</h1>
+
+    <p>恭喜你完成所有米種配對</p>
+
+    <!-- 你的照片 -->
+    <div class="end-bg"></div>
+
+    <button onclick="goHome()">🏠 回主畫面</button>
+  </div>
+
+  <!-- 🌾 稻穗動畫層 -->
+  <div id="grainContainer"></div>
+
+</div>
